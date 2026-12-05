@@ -17,8 +17,8 @@ export const assetsDescription: INodeProperties[] = [
 				{
 					"name": "Asset Getlist",
 					"value": "Asset Getlist",
-					"action": "List assets",
-					"description": "Get a list of assets available in nonkyc",
+					"action": "List Assets",
+					"description": "Returns the active assets, optionally filtered by name and paged.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -29,8 +29,8 @@ export const assetsDescription: INodeProperties[] = [
 				{
 					"name": "Asset Info",
 					"value": "Asset Info",
-					"action": "Get an asset info",
-					"description": "Get an asset info by id or ticker",
+					"action": "Get Asset Info",
+					"description": "Returns one asset by ticker or id, with its markets and pools.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -49,6 +49,81 @@ export const assetsDescription: INodeProperties[] = [
 				"theme": "info"
 			},
 			"default": "",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Assets"
+					],
+					"operation": [
+						"Asset Getlist"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Search",
+			"name": "search",
+			"description": "Filter by asset name, case-insensitive substring",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "search",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Assets"
+					],
+					"operation": [
+						"Asset Getlist"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Skip",
+			"name": "skip",
+			"description": "Items to skip, default 0",
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "skip",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Assets"
+					],
+					"operation": [
+						"Asset Getlist"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Limit",
+			"name": "limit",
+			"description": "Max items, 1-3000, default all",
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "limit",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
 			"displayOptions": {
 				"show": {
 					"resource": [
@@ -80,16 +155,15 @@ export const assetsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "ID",
-			"name": "id",
-			"required": true,
-			"description": "Id of an asset",
+			"displayName": "Ticker",
+			"name": "ticker",
+			"description": "Asset ticker, e.g. BTC; takes precedence over id",
 			"default": "",
 			"type": "string",
 			"routing": {
 				"send": {
 					"type": "query",
-					"property": "id",
+					"property": "ticker",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
@@ -106,16 +180,15 @@ export const assetsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "Ticker",
-			"name": "ticker",
-			"required": true,
-			"description": "Ticker of an asset",
+			"displayName": "ID",
+			"name": "id",
+			"description": "Asset id; used when ticker is absent",
 			"default": "",
 			"type": "string",
 			"routing": {
 				"send": {
 					"type": "query",
-					"property": "ticker",
+					"property": "id",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}

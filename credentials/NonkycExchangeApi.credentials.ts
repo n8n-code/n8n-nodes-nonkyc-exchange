@@ -19,9 +19,9 @@ export class NonkycExchangeApi implements ICredentialType {
                         displayName: 'Base URL',
                         name: 'url',
                         type: 'string',
-                        default: '',
+                        default: 'https://api.nonkyc.io/api/v2',
                         required: true,
-                        placeholder: 'https://api.example.com',
+                        placeholder: 'https://api.nonkyc.io/api/v2',
                         description: 'The base URL of your Nonkyc Exchange API server',
                 },
                 {

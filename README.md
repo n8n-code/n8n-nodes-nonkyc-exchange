@@ -13,7 +13,7 @@ Every time you connect n8n to nonkyc-exchange, you waste hours mapping endpoints
 
 **What if connecting n8n to nonkyc-exchange took 5 minutes, not half a day?**
 
-This node gives you **6+ resources** out of the box: **Assets**, **Markets**, **Pools**, **Account Private**, **Supplementary Endpoints**, and 1 more: with full CRUD operations, typed parameters, and zero manual configuration.
+This node gives you **7+ resources** out of the box: **Assets**, **Markets**, **Pools**, **Account Private**, **Supplementary Endpoints**, and 2 more: with full CRUD operations, typed parameters, and zero manual configuration.
 
 ---
 
@@ -56,65 +56,74 @@ That's it. No configuration files. No code. It just works.
 <details>
 <summary><b>Assets</b> (2 operations)</summary>
 
-- Get List assets
-- Get an asset info
+- Get List Assets
+- Get Asset Info
 
 </details>
 
 <details>
 <summary><b>Markets</b> (5 operations)</summary>
 
-- Get List markets
-- Get a market info
-- Get a Market orderbook
+- Get List Markets
+- Get Market Info
+- Get Market Order Book
 - Get Market Candles
-- Get List Market trades
+- Get List Market Trades
 
 </details>
 
 <details>
 <summary><b>Pools</b> (3 operations)</summary>
 
-- Get List pools
-- Get a pool info
-- Get List pool trades
+- Get List Pools
+- Get Pool Info
+- Get List Pool Trades
 
 </details>
 
 <details>
-<summary><b>Account Private</b> (11 operations)</summary>
+<summary><b>Account Private</b> (13 operations)</summary>
 
-- Get Balance
-- Get deposit address
-- Post Create an order
-- Post Cancel an order
-- Post Cancel all open orders
-- Post Make a withdrawal
-- Get List account deposits
-- Get List account withdrawals
-- Get order info
-- Get List account orders
-- Get List account trades
+- Get Balances
+- Get Deposit Address
+- Post Create Order
+- Post Cancel Order
+- Post Cancel All Orders
+- Post Create Withdrawal
+- Get List Deposits
+- Get List Withdrawals
+- Get Order
+- Get List Orders
+- Get List Trades
+- Get Trading Fees
+- Get Order With Trades
 
 </details>
 
 <details>
 <summary><b>Supplementary Endpoints</b> (14 operations)</summary>
 
-- Get exchange Info
+- Get exchange info
 - Get Server Time
-- Get CMC summary information for all markets
-- Get Cmcassets
-- Get Cmctickers
-- Get Cmcorderbook
-- Get Cmctrades
-- Get Markets
-- Get Trades
-- Get an Orderbook Snapshot
-- Get Pairs
-- Get Ticker
-- Get Tickers
-- Get Orderbook info
+- Get Market summary feed
+- Get Asset feed
+- Get Ticker feed
+- Get Order book feed
+- Get Recent trades feed
+- Get List markets
+- Get List trades since
+- Get Order book snapshot
+- Get List pairs
+- Get ticker
+- Get List tickers
+- Get order book
+
+</details>
+
+<details>
+<summary><b>Public</b> (1 operations)</summary>
+
+- Get List Withdrawal Fees
 
 </details>
 

@@ -17,8 +17,8 @@ export const marketsDescription: INodeProperties[] = [
 				{
 					"name": "GET Market Getlist",
 					"value": "GET Market Getlist",
-					"action": "List markets",
-					"description": "Get a list of markets available in nonkyc",
+					"action": "List Markets",
+					"description": "Returns all active markets.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -29,8 +29,8 @@ export const marketsDescription: INodeProperties[] = [
 				{
 					"name": "Market Getbyid",
 					"value": "Market Getbyid",
-					"action": "Get a market info",
-					"description": "Get market info by market id or market symbol",
+					"action": "Get Market Info",
+					"description": "Returns one active market by symbol or id.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -41,8 +41,8 @@ export const marketsDescription: INodeProperties[] = [
 				{
 					"name": "GET Market Orderbook",
 					"value": "GET Market Orderbook",
-					"action": "Get a Market orderbook",
-					"description": "Get a market orderbook by market symbol or market id",
+					"action": "Get Market Order Book",
+					"description": "Returns an order book snapshot of one market.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -53,8 +53,8 @@ export const marketsDescription: INodeProperties[] = [
 				{
 					"name": "GET Market Candles",
 					"value": "GET Market Candles",
-					"action": "GET Market Candles",
-					"description": "Get market candle ticks by market symbol",
+					"action": "Get Market Candles",
+					"description": "Returns OHLCV candles of one market.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -65,8 +65,8 @@ export const marketsDescription: INodeProperties[] = [
 				{
 					"name": "GET Market Trades",
 					"value": "GET Market Trades",
-					"action": "List Market trades",
-					"description": "Get the latest market trades",
+					"action": "List Market Trades",
+					"description": "Returns the latest trades of one market, newest first.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -116,16 +116,15 @@ export const marketsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "ID",
-			"name": "id",
-			"required": true,
-			"description": "Market id example '61d316e154a758877d2f689c'",
+			"displayName": "Symbol",
+			"name": "symbol",
+			"description": "Market symbol, e.g. BTC/USDT; takes precedence over id",
 			"default": "",
 			"type": "string",
 			"routing": {
 				"send": {
 					"type": "query",
-					"property": "id",
+					"property": "symbol",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
@@ -142,16 +141,15 @@ export const marketsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "Symbol",
-			"name": "symbol",
-			"required": true,
-			"description": "Market symbol such as 'TRX/USDT'",
+			"displayName": "ID",
+			"name": "id",
+			"description": "Market id; used when symbol is absent",
 			"default": "",
 			"type": "string",
 			"routing": {
 				"send": {
 					"type": "query",
-					"property": "symbol",
+					"property": "id",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
@@ -187,35 +185,9 @@ export const marketsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "Market ID",
-			"name": "marketId",
-			"description": "the market id",
-			"default": "",
-			"type": "string",
-			"routing": {
-				"send": {
-					"type": "query",
-					"property": "marketId",
-					"value": "={{ $value }}",
-					"propertyInDotNotation": false
-				}
-			},
-			"displayOptions": {
-				"show": {
-					"resource": [
-						"Markets"
-					],
-					"operation": [
-						"GET Market Orderbook"
-					]
-				}
-			}
-		},
-		{
 			"displayName": "Symbol",
 			"name": "symbol",
-			"required": true,
-			"description": "the market symbol in this format 'BTC_USDT' or 'BTC/USDT'",
+			"description": "Market symbol, e.g. BTC/USDT; takes precedence over marketId",
 			"default": "",
 			"type": "string",
 			"routing": {
@@ -238,9 +210,34 @@ export const marketsDescription: INodeProperties[] = [
 			}
 		},
 		{
+			"displayName": "Market ID",
+			"name": "marketId",
+			"description": "Market id; used when symbol is absent",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "marketId",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"GET Market Orderbook"
+					]
+				}
+			}
+		},
+		{
 			"displayName": "Limit",
 			"name": "limit",
-			"description": "limit the number of bids and the number of asks",
+			"description": "Levels per side, default 100, max 200",
 			"default": 0,
 			"type": "number",
 			"routing": {
@@ -285,7 +282,7 @@ export const marketsDescription: INodeProperties[] = [
 			"displayName": "Symbol",
 			"name": "symbol",
 			"required": true,
-			"description": "Market symbol ex 'BTC/USDT'",
+			"description": "Market symbol, e.g. BTC/USDT or BTC_USDT",
 			"default": "",
 			"type": "string",
 			"routing": {
@@ -308,9 +305,72 @@ export const marketsDescription: INodeProperties[] = [
 			}
 		},
 		{
+			"displayName": "Resolution",
+			"name": "resolution",
+			"description": "Candle size in minutes, default 5",
+			"default": 5,
+			"type": "options",
+			"options": [
+				{
+					"name": "5",
+					"value": 5
+				},
+				{
+					"name": "15",
+					"value": 15
+				},
+				{
+					"name": "30",
+					"value": 30
+				},
+				{
+					"name": "60",
+					"value": 60
+				},
+				{
+					"name": "180",
+					"value": 180
+				},
+				{
+					"name": "240",
+					"value": 240
+				},
+				{
+					"name": "480",
+					"value": 480
+				},
+				{
+					"name": "720",
+					"value": 720
+				},
+				{
+					"name": "1440",
+					"value": 1440
+				}
+			],
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "resolution",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"GET Market Candles"
+					]
+				}
+			}
+		},
+		{
 			"displayName": "From",
 			"name": "from",
-			"description": "Unix timestamp in seconds. ex 1696669429",
+			"description": "Range start, Unix seconds, default 0",
 			"default": 0,
 			"type": "number",
 			"routing": {
@@ -335,7 +395,7 @@ export const marketsDescription: INodeProperties[] = [
 		{
 			"displayName": "To",
 			"name": "to",
-			"description": "Unix timestamp in seconds. ex 1696669429",
+			"description": "Range end (exclusive), Unix seconds, default 0",
 			"default": 0,
 			"type": "number",
 			"routing": {
@@ -358,36 +418,9 @@ export const marketsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "Resolution",
-			"name": "resolution",
-			"required": true,
-			"description": "Timeframe in minutes: 5, 15, 30, 60, 180, 240, 480, 720, 1440",
-			"default": 0,
-			"type": "number",
-			"routing": {
-				"send": {
-					"type": "query",
-					"property": "resolution",
-					"value": "={{ $value }}",
-					"propertyInDotNotation": false
-				}
-			},
-			"displayOptions": {
-				"show": {
-					"resource": [
-						"Markets"
-					],
-					"operation": [
-						"GET Market Candles"
-					]
-				}
-			}
-		},
-		{
 			"displayName": "Count Back",
 			"name": "countBack",
-			"required": true,
-			"description": "Number of candles to fetch",
+			"description": "Return the newest N candles before to, max 5000",
 			"default": 0,
 			"type": "number",
 			"routing": {
@@ -412,9 +445,19 @@ export const marketsDescription: INodeProperties[] = [
 		{
 			"displayName": "First Data Request",
 			"name": "firstDataRequest",
-			"description": "0 for false, 1 for true",
+			"description": "1: newest countBack candles, ignoring from/to; default 0",
 			"default": 0,
-			"type": "number",
+			"type": "options",
+			"options": [
+				{
+					"name": "0",
+					"value": 0
+				},
+				{
+					"name": "1",
+					"value": 1
+				}
+			],
 			"routing": {
 				"send": {
 					"type": "query",
@@ -456,8 +499,7 @@ export const marketsDescription: INodeProperties[] = [
 		{
 			"displayName": "Symbol",
 			"name": "symbol",
-			"required": true,
-			"description": "Market symbol ex BTC_USDT or BTC/USDT",
+			"description": "Market symbol, e.g. BTC/USDT, default BTC/USDT",
 			"default": "",
 			"type": "string",
 			"routing": {
@@ -482,13 +524,48 @@ export const marketsDescription: INodeProperties[] = [
 		{
 			"displayName": "Limit",
 			"name": "limit",
-			"description": "Limit the number of results",
+			"description": "Max items, default 50, max 500",
 			"default": 0,
 			"type": "number",
 			"routing": {
 				"send": {
 					"type": "query",
 					"property": "limit",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Markets"
+					],
+					"operation": [
+						"GET Market Trades"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Type",
+			"name": "type",
+			"description": "Filter by taker side",
+			"default": "buy",
+			"type": "options",
+			"options": [
+				{
+					"name": "Buy",
+					"value": "buy"
+				},
+				{
+					"name": "Sell",
+					"value": "sell"
+				}
+			],
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "type",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}

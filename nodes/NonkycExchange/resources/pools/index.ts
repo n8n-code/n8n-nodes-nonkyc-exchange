@@ -17,8 +17,8 @@ export const poolsDescription: INodeProperties[] = [
 				{
 					"name": "Pool Getlist",
 					"value": "Pool Getlist",
-					"action": "List pools",
-					"description": "Get list of liquidity pools available in nonkyc",
+					"action": "List Pools",
+					"description": "Returns all active liquidity pools.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -29,8 +29,8 @@ export const poolsDescription: INodeProperties[] = [
 				{
 					"name": "Get Pool",
 					"value": "Get Pool",
-					"action": "Get a pool info",
-					"description": "Get liquidity pool by pool id or pool symbol",
+					"action": "Get Pool Info",
+					"description": "Returns one active liquidity pool by symbol or id.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -41,8 +41,8 @@ export const poolsDescription: INodeProperties[] = [
 				{
 					"name": "GET Pool Trades",
 					"value": "GET Pool Trades",
-					"action": "List pool trades",
-					"description": "Historical liquidity pool trade data for any given trading pair.",
+					"action": "List Pool Trades",
+					"description": "Returns the latest trades of one liquidity pool, newest first.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -92,16 +92,15 @@ export const poolsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "ID",
-			"name": "id",
-			"required": true,
-			"description": "Pool id like '61d316e154a758877d2f689c'",
+			"displayName": "Symbol",
+			"name": "symbol",
+			"description": "Pool symbol, e.g. BTC/USDT; takes precedence over id",
 			"default": "",
 			"type": "string",
 			"routing": {
 				"send": {
 					"type": "query",
-					"property": "id",
+					"property": "symbol",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
@@ -118,16 +117,15 @@ export const poolsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "Symbol",
-			"name": "symbol",
-			"required": true,
-			"description": "Pool symbol like 'BTC/USDT'",
+			"displayName": "ID",
+			"name": "id",
+			"description": "Pool id; used when symbol is absent",
 			"default": "",
 			"type": "string",
 			"routing": {
 				"send": {
 					"type": "query",
-					"property": "symbol",
+					"property": "id",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
@@ -163,16 +161,16 @@ export const poolsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "Ticker ID",
-			"name": "ticker_id",
+			"displayName": "Symbol",
+			"name": "symbol",
 			"required": true,
-			"description": "Can be either formatted as BTC_USDT or BTC/USDT",
+			"description": "Pool symbol, e.g. BTC/USDT or BTC_USDT",
 			"default": "",
 			"type": "string",
 			"routing": {
 				"send": {
 					"type": "query",
-					"property": "ticker_id",
+					"property": "symbol",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
@@ -191,12 +189,48 @@ export const poolsDescription: INodeProperties[] = [
 		{
 			"displayName": "Limit",
 			"name": "limit",
+			"description": "Max items, default 50, max 200",
 			"default": 0,
 			"type": "number",
 			"routing": {
 				"send": {
 					"type": "query",
 					"property": "limit",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Pools"
+					],
+					"operation": [
+						"GET Pool Trades"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Type",
+			"name": "type",
+			"description": "Filter by trade side",
+			"default": "buy",
+			"type": "options",
+			"options": [
+				{
+					"name": "Buy",
+					"value": "buy"
+				},
+				{
+					"name": "Sell",
+					"value": "sell"
+				}
+			],
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "type",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}

@@ -4,6 +4,7 @@ import { marketsDescription } from './resources/markets';
 import { poolsDescription } from './resources/pools';
 import { accountPrivateDescription } from './resources/account-private';
 import { supplementaryEndpointsDescription } from './resources/supplementary-endpoints';
+import { publicDescription } from './resources/public';
 
 export class NonkycExchange implements INodeType {
         description: INodeTypeDescription = {
@@ -62,6 +63,11 @@ export class NonkycExchange implements INodeType {
 					"name": "Supplementary Endpoints",
 					"value": "Supplementary Endpoints",
 					"description": "Public exchange information"
+				},
+				{
+					"name": "Public",
+					"value": "Public",
+					"description": ""
 				}
 			],
 			"default": ""
@@ -70,7 +76,8 @@ export class NonkycExchange implements INodeType {
 		...marketsDescription,
 		...poolsDescription,
 		...accountPrivateDescription,
-		...supplementaryEndpointsDescription
+		...supplementaryEndpointsDescription,
+		...publicDescription
                 ],
         };
 }

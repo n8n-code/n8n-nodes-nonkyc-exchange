@@ -17,8 +17,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "Get Exchange Info",
 					"value": "Get Exchange Info",
-					"action": "Get exchange Info",
-					"description": "Informations about the exchange.",
+					"action": "Get exchange info",
+					"description": "Returns a fixed description of the exchange and its feed capabilities.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -30,7 +30,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 					"name": "Get Server Time",
 					"value": "Get Server Time",
 					"action": "Get Server Time",
-					"description": "Get the exchange server time.",
+					"description": "Returns the current server time in milliseconds.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -41,8 +41,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Summary",
 					"value": "GET Summary",
-					"action": "CMC summary information for all markets",
-					"description": "CMC description information for all markets.",
+					"action": "Market summary feed",
+					"description": "Returns one summary row per active spot market (CoinMarketCap format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -53,8 +53,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Cmcassets",
 					"value": "GET Cmcassets",
-					"action": "GET Cmcassets",
-					"description": "CMC datafeed endpoint A1",
+					"action": "Asset feed",
+					"description": "Returns listed assets keyed by ticker, with withdrawal, deposit and fee details (CoinMarketCap format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -65,8 +65,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Cmctickers",
 					"value": "GET Cmctickers",
-					"action": "GET Cmctickers",
-					"description": "CMC datafeed endpoint A2",
+					"action": "Ticker feed",
+					"description": "Returns active spot markets keyed by BASE_QUOTE with last price and 24h volumes (CoinMarketCap format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -77,8 +77,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Cmcorderbook",
 					"value": "GET Cmcorderbook",
-					"action": "GET Cmcorderbook",
-					"description": "CMC datafeed endpoint A3",
+					"action": "Order book feed",
+					"description": "Returns bids and asks of one market as price/quantity pairs (CoinMarketCap format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -89,8 +89,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Cmctrades",
 					"value": "GET Cmctrades",
-					"action": "GET Cmctrades",
-					"description": "CMC datafeed endpoint A4",
+					"action": "Recent trades feed",
+					"description": "Returns the most recent trades of one market, newest first (CoinMarketCap format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -101,8 +101,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Markets",
 					"value": "GET Markets",
-					"action": "GET Markets",
-					"description": "Get Markets Listing.",
+					"action": "List markets",
+					"description": "Returns active spot markets and liquidity pools with ids and web URLs.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -113,8 +113,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "Trades",
 					"value": "Trades",
-					"action": "Trades",
-					"description": "Get historical trades for a market.",
+					"action": "List trades since",
+					"description": "Returns up to 1000 trades of a market or pool after a given trade, oldest first.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -123,22 +123,22 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "GET Orderbook Snapshot",
-					"value": "GET Orderbook Snapshot",
-					"action": "Get an Orderbook Snapshot",
-					"description": "Get market orderbook snapshot.",
+					"name": "GET Orders Snapshot",
+					"value": "GET Orders Snapshot",
+					"action": "Order book snapshot",
+					"description": "Returns up to 1000 bids and 1000 asks of one market by market id.",
 					"routing": {
 						"request": {
 							"method": "GET",
-							"url": "=/orderbook/snapshot"
+							"url": "=/orders/snapshot"
 						}
 					}
 				},
 				{
 					"name": "GET Pairs",
 					"value": "GET Pairs",
-					"action": "GET Pairs",
-					"description": "Details on cryptoassets traded on an exchange.",
+					"action": "List pairs",
+					"description": "Returns every active spot market and liquidity pool as a trading pair.",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -149,8 +149,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Ticker",
 					"value": "GET Ticker",
-					"action": "GET Ticker",
-					"description": "Market related statistics for single market for the last 24 hours.",
+					"action": "Get ticker",
+					"description": "Returns 24h ticker statistics for one market (CoinGecko format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -161,8 +161,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Tickers",
 					"value": "GET Tickers",
-					"action": "GET Tickers",
-					"description": "Market related statistics for all markets for the last 24 hours.",
+					"action": "List tickers",
+					"description": "Returns 24h ticker statistics for every active spot market (CoinGecko format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -173,8 +173,8 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 				{
 					"name": "GET Orderbook",
 					"value": "GET Orderbook",
-					"action": "Get Orderbook info",
-					"description": "Order book depth of a given market pair, returns bids and asks",
+					"action": "Get order book",
+					"description": "Returns bids and asks of one market as price/quantity pairs (CoinGecko format).",
 					"routing": {
 						"request": {
 							"method": "GET",
@@ -303,9 +303,73 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 			"displayName": "Symbol",
 			"name": "symbol",
 			"required": true,
-			"description": "ex 'BTC_USDT' or 'BTC/USDT'",
+			"description": "Market as BTC_USDT, or BTC/USDT as two path segments",
 			"default": "",
 			"type": "string",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Supplementary Endpoints"
+					],
+					"operation": [
+						"GET Cmcorderbook"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Depth",
+			"name": "depth",
+			"description": "Total levels, half per side; default 100",
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "depth",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Supplementary Endpoints"
+					],
+					"operation": [
+						"GET Cmcorderbook"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Level",
+			"name": "level",
+			"description": "1 best bid/ask, 2 use depth (default), 3 full book",
+			"default": 1,
+			"type": "options",
+			"options": [
+				{
+					"name": "1",
+					"value": 1
+				},
+				{
+					"name": "2",
+					"value": 2
+				},
+				{
+					"name": "3",
+					"value": 3
+				}
+			],
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "level",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
 			"displayOptions": {
 				"show": {
 					"resource": [
@@ -340,9 +404,119 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 			"displayName": "Symbol",
 			"name": "symbol",
 			"required": true,
-			"description": "ex 'BTC_USDT' or 'BTC/USDT'",
+			"description": "Market as BTC_USDT, or BTC/USDT as two path segments",
 			"default": "",
 			"type": "string",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Supplementary Endpoints"
+					],
+					"operation": [
+						"GET Cmctrades"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Type",
+			"name": "type",
+			"description": "Filter by taker side; other values ignored",
+			"default": "buy",
+			"type": "options",
+			"options": [
+				{
+					"name": "Buy",
+					"value": "buy"
+				},
+				{
+					"name": "Sell",
+					"value": "sell"
+				}
+			],
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "type",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Supplementary Endpoints"
+					],
+					"operation": [
+						"GET Cmctrades"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Limit",
+			"name": "limit",
+			"description": "Max trades, 1-1000, default 999",
+			"default": 0,
+			"type": "number",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "limit",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Supplementary Endpoints"
+					],
+					"operation": [
+						"GET Cmctrades"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Start Time",
+			"name": "start_time",
+			"description": "Earliest trade time, ms timestamp or date; 0 means none",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "start_time",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Supplementary Endpoints"
+					],
+					"operation": [
+						"GET Cmctrades"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "End Time",
+			"name": "end_time",
+			"description": "Latest trade time, ms timestamp or date; 0 means none",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "end_time",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
 			"displayOptions": {
 				"show": {
 					"resource": [
@@ -376,9 +550,19 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 		{
 			"displayName": "Type",
 			"name": "type",
-			"description": "Optional 'spot' or 'pool'",
-			"default": "",
-			"type": "string",
+			"description": "spot or pool only; omitted returns both",
+			"default": "spot",
+			"type": "options",
+			"options": [
+				{
+					"name": "Spot",
+					"value": "spot"
+				},
+				{
+					"name": "Pool",
+					"value": "pool"
+				}
+			],
 			"routing": {
 				"send": {
 					"type": "query",
@@ -421,7 +605,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 			"displayName": "Market",
 			"name": "market",
 			"required": true,
-			"description": "Market ID as given in the /markets api result",
+			"description": "Market or pool id from /markets",
 			"default": "",
 			"type": "string",
 			"routing": {
@@ -446,7 +630,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 		{
 			"displayName": "Since",
 			"name": "since",
-			"description": "Only display trades since this trade ID",
+			"description": "Trade id; returns trades after it, else oldest trades",
 			"default": "",
 			"type": "string",
 			"routing": {
@@ -469,7 +653,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 			}
 		},
 		{
-			"displayName": "GET /orderbook/snapshot",
+			"displayName": "GET /orders/snapshot",
 			"name": "operation",
 			"type": "notice",
 			"typeOptions": {
@@ -482,7 +666,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 						"Supplementary Endpoints"
 					],
 					"operation": [
-						"GET Orderbook Snapshot"
+						"GET Orders Snapshot"
 					]
 				}
 			}
@@ -491,7 +675,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 			"displayName": "Market",
 			"name": "market",
 			"required": true,
-			"description": "Market ID as given in the /markets api result",
+			"description": "Market id from /markets",
 			"default": "",
 			"type": "string",
 			"routing": {
@@ -508,7 +692,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 						"Supplementary Endpoints"
 					],
 					"operation": [
-						"GET Orderbook Snapshot"
+						"GET Orders Snapshot"
 					]
 				}
 			}
@@ -555,7 +739,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 			"displayName": "Symbol",
 			"name": "symbol",
 			"required": true,
-			"description": "ex 'BTC/USDT' or 'BTC_USDT'",
+			"description": "Market as BTC_USDT, or BTC/USDT as two path segments",
 			"default": "",
 			"type": "string",
 			"displayOptions": {
@@ -611,7 +795,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 			"displayName": "Ticker ID",
 			"name": "ticker_id",
 			"required": true,
-			"description": "Can be either formatted as BTC_USDT or BTC/USDT",
+			"description": "Market, e.g. BTC_USDT or BTC/USDT",
 			"default": "",
 			"type": "string",
 			"routing": {
@@ -636,6 +820,7 @@ export const supplementaryEndpointsDescription: INodeProperties[] = [
 		{
 			"displayName": "Depth",
 			"name": "depth",
+			"description": "Total levels, half per side; default 100, max 1000",
 			"default": 0,
 			"type": "number",
 			"routing": {
